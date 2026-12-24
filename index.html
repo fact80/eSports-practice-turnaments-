@@ -247,7 +247,7 @@ function publishPracticeTournament(){
  document.getElementById('no-tournaments')?.remove();
  document.getElementById('tournament-list').prepend(card);status.textContent='Published in this preview. It is visible on this device only; it is not online yet.';
 }
-</script><script>
+ </script><script>
 if ('serviceWorker' in navigator) {
   window.addEventListener('load', () => {
     navigator.serviceWorker.register('./service-worker.js')
