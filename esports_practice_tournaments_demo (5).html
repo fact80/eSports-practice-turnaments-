@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#101426">
+<title>eSports Practice Tournaments</title>
+<style>
+:root{--bg:#0b1020;--panel:#151d34;--panel2:#1c2742;--text:#f4f7ff;--muted:#9eabc8;--accent:#8b5cf6;--cyan:#22d3ee;--line:#2a3655;--green:#34d399}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 80% -10%,#26305b 0,transparent 35%),var(--bg);color:var(--text);font:15px system-ui,-apple-system,Segoe UI,sans-serif}
+header{padding:22px 18px 14px;position:sticky;top:0;background:#0b1020ed;backdrop-filter:blur(12px);z-index:5;border-bottom:1px solid var(--line)}
+.brand{display:flex;align-items:center;gap:11px}.logo{width:42px;height:42px;border-radius:14px;background:linear-gradient(135deg,var(--accent),var(--cyan));display:grid;place-items:center;font-size:22px;font-weight:900}
+h1{font-size:17px;margin:0}small,.muted{color:var(--muted)}.sub{font-size:12px;margin-top:3px}
+main{max-width:760px;margin:auto;padding:16px 14px 100px}.hero{padding:20px;border:1px solid #39456b;border-radius:22px;background:linear-gradient(130deg,#25204c,#142b48 75%);margin:8px 0 18px}
+.hero h2{font-size:25px;line-height:1.15;margin:0 0 8px}.hero p{margin:0;color:#c4d1ee;font-size:13px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin:14px 0}.stat,.card{background:var(--panel);border:1px solid var(--line);border-radius:17px;padding:14px}.stat b{display:block;font-size:20px}.stat span{font-size:11px;color:var(--muted)}
+.sectionhead{display:flex;justify-content:space-between;align-items:center;margin:20px 2px 10px}.sectionhead h3{margin:0;font-size:16px}
+.tabs{display:flex;gap:8px;overflow:auto;padding:2px 0 8px}.tab,button{border:0;border-radius:12px;padding:11px 14px;background:var(--panel2);color:var(--text);font-weight:650;cursor:pointer}.tab.active,button.primary{background:linear-gradient(110deg,var(--accent),#5865e8)}button.secondary{border:1px solid var(--line)}button.danger{background:#5b2637}button:disabled{opacity:.45;cursor:not-allowed}
+.tournament{display:flex;gap:12px;align-items:center;margin-bottom:10px}.gameicon{width:50px;height:50px;flex:none;border-radius:15px;background:linear-gradient(135deg,#2c4771,#683c9b);display:grid;place-items:center;font-size:23px}.grow{flex:1;min-width:0}.tournament h4{margin:0 0 4px;font-size:14px}.meta{font-size:11px;color:var(--muted);line-height:1.6}.pill{display:inline-block;padding:4px 8px;border-radius:99px;background:#153d3a;color:#8cf2cb;font-size:10px;font-weight:700}
+.actions{display:flex;gap:7px;flex-wrap:wrap;margin-top:9px}.actions button{font-size:12px;padding:9px 11px}
+nav{position:fixed;bottom:0;left:0;right:0;background:#10172bed;border-top:1px solid var(--line);display:flex;justify-content:space-around;padding:9px 4px calc(9px + env(safe-area-inset-bottom));z-index:6}
+nav button{background:transparent;color:var(--muted);font-size:11px;padding:7px 10px}nav button.active{color:white;background:#282653}
+input,select,textarea{width:100%;margin:6px 0 12px;padding:12px;border:1px solid var(--line);border-radius:12px;background:#0e162b;color:var(--text);font:inherit}
+label{font-size:12px;color:#c7d2ea;font-weight:650}.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:8px}.notice{padding:12px;border:1px solid #6b5525;background:#302814;border-radius:13px;color:#f7d98a;font-size:12px;margin:12px 0}
+.empty{text-align:center;color:var(--muted);padding:25px}.hidden{display:none!important}.row{display:flex;align-items:center;justify-content:space-between;gap:8px}.profileline{display:flex;align-items:center;gap:12px}.avatar{width:46px;height:46px;border-radius:50%;background:#393064;display:grid;place-items:center;font-weight:800}
+footer{text-align:center;color:#667493;font-size:10px;padding:25px 0}
+@media(min-width:600px){main{padding-top:24px}.hero{padding:28px}.hero h2{font-size:32px}}
+</style>
+</head>
+<body>
+<header><div class="brand"><div class="logo">E</div><div><h1>eSports Practice Tournaments</h1><div class="sub muted">PLAY • PRACTICE • IMPROVE</div></div><div style="margin-left:auto"><span class="pill">DEMO</span></div></div></header>
+<main>
+<section id="home">
+<div class="hero"><h2>Train hard.<br>Play smart.</h2><p>Find practice rooms, join matches and track your tournament progress.</p></div>
+<div class="stats"><div class="stat"><b id="totalT">3</b><span>TOURNAMENTS</span></div><div class="stat"><b id="joinedT">0</b><span>JOINED BY YOU</span></div><div class="stat"><b>24/7</b><span>UPDATES</span></div></div>
+<div class="sectionhead"><h3>Upcoming tournaments</h3><span class="muted" style="font-size:11px">Practice matches</span></div>
+<div class="tabs"><button class="tab active" onclick="filterType('All',this)">All</button><button class="tab" onclick="filterType('Solo',this)">Solo</button><button class="tab" onclick="filterType('Duo',this)">Duo</button><button class="tab" onclick="filterType('Squad',this)">Squad</button></div>
+<div id="tournamentList"></div>
+</section>
+<section id="myMatches" class="hidden"><div class="sectionhead"><h3>My tournaments</h3></div><div id="joinedList"></div></section>
+<section id="profile" class="hidden"><div class="sectionhead"><h3>Player profile</h3></div><div class="card"><div class="profileline"><div class="avatar">P</div><div><b>Practice Player</b><div class="muted" style="font-size:12px">Player account • Demo</div></div></div><hr style="border-color:var(--line);margin:17px 0"><label>Player name</label><input id="playerName" value="Practice Player"><label>Free Fire UID (optional)</label><input id="playerUid" placeholder="Enter your game UID"><button class="primary" onclick="saveProfile()">Save profile</button></div><div class="notice">This prototype stores sample profile details only on this device. It is not a real account system.</div></section>
+<section id="admin" class="hidden"><div class="sectionhead"><h3>Admin control room</h3><span class="pill">LOCAL DEMO</span></div><div class="notice">Demo admin panel: create and manage practice tournaments on this device. Before public launch, connect a secure server and verified admin authentication.</div>
+<div class="card"><h3 style="margin:0 0 12px">Create tournament</h3><label>Tournament name</label><input id="newName" placeholder="e.g. Night Scrim #01"><div class="formgrid"><div><label>Mode</label><select id="newMode"><option>Solo</option><option>Duo</option><option>Squad</option></select></div><div><label>Match date</label><input id="newDate" type="date"></div></div><div class="formgrid"><div><label>Start time</label><input id="newTime" type="time"></div><div><label>Player slots</label><input id="newSlots" type="number" min="2" max="100" value="48"></div></div><label>Short note</label><input id="newNote" placeholder="Map / rules / practice details"><button class="primary" style="width:100%" onclick="createTournament()">+ Publish tournament</button></div>
+<div class="sectionhead"><h3>Manage tournaments</h3></div><div id="adminList"></div>
+<div class="sectionhead"><h3>Admin result update</h3></div><div class="card"><label>Tournament</label><select id="resultTournament"></select><label>Result / announcement</label><textarea id="resultText" rows="3" placeholder="Enter verified result or match announcement"></textarea><button class="primary" onclick="publishResult()">Publish update</button></div>
+</section>
+<footer>Original practice tournament prototype • No real payments or cash prizes</footer>
+</main>
+<nav><button class="active" onclick="showPage('home',this)">⌂<br>Home</button><button onclick="showPage('myMatches',this)">▣<br>My matches</button><button onclick="showPage('profile',this)">◉<br>Profile</button><button onclick="showPage('admin',this)">⚙<br>Admin</button></nav>
+<script>
+let tournaments=[
+{id:1,name:"Warm-up Solo Room",mode:"Solo",date:"2026-12-24",time:"18:00",slots:48,note:"Bermuda • Practice lobby",joined:false,result:""},
+{id:2,name:"Duo Coordination Scrim",mode:"Duo",date:"2026-12-25",time:"19:30",slots:24,note:"Teamwork practice • Bermuda",joined:false,result:""},
+{id:3,name:"Squad Night Practice",mode:"Squad",date:"2026-12-26",time:"20:00",slots:12,note:"Squad strategy practice",joined:false,result:""}
+];let currentFilter="All";
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function render(){let list=tournaments.filter(t=>currentFilter==="All"||t.mode===currentFilter);document.getElementById('tournamentList').innerHTML=list.length?list.map(t=>card(t,false)).join(''):'<div class="empty">No tournaments in this category.</div>';let joined=tournaments.filter(t=>t.joined);document.getElementById('joinedList').innerHTML=joined.length?joined.map(t=>card(t,false,true)).join(''):'<div class="empty">You have not joined any tournaments yet.</div>';document.getElementById('adminList').innerHTML=tournaments.map(t=>card(t,true)).join('');document.getElementById('totalT').textContent=tournaments.length;document.getElementById('joinedT').textContent=joined.length;document.getElementById('resultTournament').innerHTML=tournaments.map(t=>`<option value="${t.id}">${esc(t.name)}</option>`).join('');}
+function card(t,admin,onlyJoined=false){return `<div class="card tournament"><div class="gameicon">⚔</div><div class="grow"><h4>${esc(t.name)}</h4><div class="meta">${t.mode} • ${esc(t.date)} • ${esc(t.time)}<br>${esc(t.note||'Practice match')} • ${t.slots} slots</div>${t.result?`<div class="meta" style="color:#8cf2cb;margin-top:5px">Update: ${esc(t.result)}</div>`:''}<div class="actions">${admin?`<button class="secondary" onclick="announceRoom(${t.id})">Room details</button><button class="danger" onclick="deleteTournament(${t.id})">Delete</button>`:onlyJoined?`<button class="secondary" onclick="alert('Room details will appear here when the admin publishes them.')">Match details</button><button class="secondary" onclick="leaveTournament(${t.id})">Leave</button>`:t.joined?`<span class="pill">JOINED</span>`:`<button class="primary" onclick="joinTournament(${t.id})">Join practice</button>`}</div></div></div>`}
+function filterType(type,el){currentFilter=type;document.querySelectorAll('.tab').forEach(x=>x.classList.remove('active'));el.classList.add('active');render()}
+function joinTournament(id){let t=tournaments.find(x=>x.id===id);if(t.joined)return;t.joined=true;render();alert('You joined the practice tournament! This is a local demo.')}
+function leaveTournament(id){tournaments.find(x=>x.id===id).joined=false;render()}
+function createTournament(){let name=document.getElementById('newName').value.trim();if(!name){alert('Please enter a tournament name.');return}let t={id:Date.now(),name,mode:document.getElementById('newMode').value,date:document.getElementById('newDate').value||'Date to be announced',time:document.getElementById('newTime').value||'Time to be announced',slots:Math.max(2,Number(document.getElementById('newSlots').value)||2),note:document.getElementById('newNote').value.trim(),joined:false,result:''};tournaments.unshift(t);document.getElementById('newName').value='';document.getElementById('newNote').value='';render();alert('Tournament published in this demo.')}
+function deleteTournament(id){if(confirm('Delete this tournament from the demo?')){tournaments=tournaments.filter(t=>t.id!==id);render()}}
+function announceRoom(id){let room=prompt('Enter room announcement (do not use real passwords in this demo):');if(room!==null){tournaments.find(t=>t.id===id).result=room;render()}}
+function publishResult(){let id=Number(document.getElementById('resultTournament').value),txt=document.getElementById('resultText').value.trim();if(!txt){alert('Enter an update first.');return}let t=tournaments.find(x=>x.id===id);if(t)t.result=txt;document.getElementById('resultText').value='';render();alert('Update published in this demo.')}
+function saveProfile(){alert('Profile saved for this demo session.')}
+function showPage(id,btn){['home','myMatches','profile','admin'].forEach(x=>document.getElementById(x).classList.toggle('hidden',x!==id));document.querySelectorAll('nav button').forEach(x=>x.classList.remove('active'));btn.classList.add('active');render();window.scrollTo(0,0)}
+render();
+</script>
+</body></html>
