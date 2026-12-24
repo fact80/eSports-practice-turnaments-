@@ -224,29 +224,6 @@ function publishPracticeTournament(){
  document.getElementById('no-tournaments')?.remove();
  document.getElementById('tournament-list').prepend(card);status.textContent='Published in this preview. It is visible on this device only; it is not online yet.';
 }
-function publishPracticeTournament(){
- const title=(document.getElementById('admin-title').value||'FULL MAP PRACTICE').trim();
- const dateVal=document.getElementById('admin-date').value;
- const type=document.getElementById('admin-type').value;
- const version=document.getElementById('admin-version').value;
- const map=document.getElementById('admin-map').value;
- const slots=Number(document.getElementById('admin-slots').value);
- const reward=Number(document.getElementById('admin-reward').value);
- const kill=Number(document.getElementById('admin-kill').value);
- const status=document.getElementById('admin-status');
- if(!title||!dateVal||!Number.isInteger(slots)||slots<1||slots>100||!Number.isInteger(reward)||reward<0||reward>10000||!Number.isInteger(kill)||kill<0||kill>100){status.textContent='Please enter a title, date/time and valid whole-number values.';return;}
- const d=new Date(dateVal);const dateText=d.toLocaleString('en-IN',{day:'2-digit',month:'2-digit',year:'numeric',hour:'2-digit',minute:'2-digit'});
- const card=document.createElement('div');card.className='tournament-card';
- card.innerHTML='<div class="row"><div class="row" style="justify-content:flex-start"><div class="tourney-logo">🎮</div><div><div class="tourney-title"></div><div class="tourney-date"></div></div></div><span style="font-size:10px;color:#16865c;font-weight:900">UPCOMING</span></div><div class="tourney-stats"><div class="tourney-stat"><small>PRACTICE REWARD</small><b></b></div><div class="tourney-stat"><small>PER KILL</small><b></b></div><div class="tourney-stat"><small>ENTRY FEE</small><b>FREE</b></div></div><div class="tourney-stats" style="margin-top:0"><div class="tourney-stat"><small>TYPE</small><b></b></div><div class="tourney-stat"><small>VERSION</small><b></b></div><div class="tourney-stat"><small>MAP</small><b></b></div></div><div class="tourney-bottom"><div><div class="row" style="font-size:11px;color:#6b7587"><b></b><b>0/'+slots+'</b></div><div class="slot-track"><span style="width:0%"></span></div></div><button class="join-outline" type="button">JOIN</button></div><div style="font-size:10px;color:#7b8495;margin-top:8px">Free practice only • Points have no cash value</div>';
- const vals=card.querySelectorAll('.tourney-title,.tourney-date,.tourney-stats b');vals[0].textContent=title.toUpperCase();vals[1].textContent=dateText;vals[2].textContent=reward+' Points';vals[3].textContent=kill+' Points';vals[5].textContent=type;vals[6].textContent=version;vals[7].textContent=map;
- card.querySelector('.tourney-bottom .row b:first-child').textContent='Only '+slots+' slots left';
- const tournament={id:'practice-'+Date.now()+'-'+Math.random().toString(36).slice(2,7),title:title.toUpperCase(),type:type,version:version,map:map,slots:slots,remaining:slots,joined:0,bookedPositions:[],card:card,reward:reward,kill:kill,date:dateText,dateISO:d.toISOString(),roomId:'',roomPassword:''};
- publishedPracticeTournaments.push(tournament);
- renderAdminRoomTournamentCards();
- card.querySelector('.join-outline').addEventListener('click',()=>startPositionSelection(tournament));
- document.getElementById('no-tournaments')?.remove();
- document.getElementById('tournament-list').prepend(card);status.textContent='Published in this preview. It is visible on this device only; it is not online yet.';
-}
  </script><script>
 if ('serviceWorker' in navigator) {
   window.addEventListener('load', () => {
