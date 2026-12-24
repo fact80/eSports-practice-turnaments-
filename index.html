@@ -2,7 +2,8 @@
 <html lang="en">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#101827"><link rel="manifest" href="./manifest.json">
-<title>eSports Practice Tournaments</title>
+<title>eSports Practice Tournaments</title><script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
 <style>
 :root{--bg:#0b1220;--panel:#141f31;--panel2:#1c2a40;--line:#29384f;--text:#f4f7fb;--muted:#9eacc0;--accent:#55d6a2;--blue:#6ba8ff;--gold:#ffc96b}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:15px/1.45 system-ui,-apple-system,Segoe UI,Roboto,Arial}button,input{font:inherit}button{cursor:pointer}.app{max-width:520px;min-height:100dvh;margin:auto;background:linear-gradient(180deg,#101b2c,#0b1220 40%);padding-bottom:82px}.top{padding:18px 17px 14px;display:flex;justify-content:space-between;align-items:center;gap:10px}.brand{font-weight:900;letter-spacing:.8px}.brand span{color:var(--accent)}.top-actions{display:flex;gap:7px}.pill{background:var(--panel2);border:1px solid var(--line);border-radius:20px;padding:7px 10px;font-size:12px;color:var(--text)}.coin-pill{cursor:pointer}.coin-pill:focus-visible{outline:2px solid var(--accent);outline-offset:2px}.welcome{padding:0 17px 15px}.muted{color:var(--muted)}h1{font-size:24px;margin:2px 0 0}h2{font-size:18px;margin:22px 0 11px}h3{font-size:16px;margin:0 0 5px}.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:15px;margin:0 14px 12px}.support{display:flex;justify-content:space-between;align-items:center;background:linear-gradient(110deg,#173c48,#1d3450)}.support button,.primary{background:var(--accent);color:#082117;border:0;border-radius:11px;padding:10px 14px;font-weight:800}.section{padding:0 14px}.section h2{margin-top:18px}.match-tabs,.filter-tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.tab-chip{background:var(--panel2);border:1px solid var(--line);color:var(--muted);padding:10px 5px;border-radius:11px;font-size:12px}.game{display:flex;align-items:center;justify-content:space-between;background:linear-gradient(110deg,#1b3445,#18263b);padding:16px;border:1px solid #31516a;border-radius:15px}.game strong{font-size:18px}.game small{display:block;color:var(--muted)}.bottom{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:min(520px,100%);display:grid;grid-template-columns:repeat(3,1fr);background:#111c2c;border-top:1px solid var(--line);padding:9px 8px calc(9px + env(safe-area-inset-bottom));z-index:5}.bottom button{border:0;background:none;color:var(--muted);padding:5px;font-weight:700}.bottom button.active{color:var(--accent)}.bottom b{display:block;font-size:20px}.screen{display:none}.screen.active{display:block}.back{border:0;background:none;color:var(--text);font-weight:700;padding:10px 0}.page-head{padding:10px 17px 5px}.page-head h1{font-size:21px}.match-card{background:var(--panel);border:1px solid var(--line);border-radius:15px;padding:14px;margin:12px 14px}.tag{display:inline-block;color:#082117;background:var(--accent);padding:4px 8px;border-radius:7px;font-size:10px;font-weight:900}.rule{padding:8px 0;border-bottom:1px solid var(--line);color:#dce5f1;font-size:13px}.row{display:flex;justify-content:space-between;align-items:center;gap:10px}.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}.stat{background:var(--panel2);padding:12px;border-radius:12px}.stat strong{display:block;font-size:19px}.menu button{display:flex;width:100%;justify-content:space-between;background:var(--panel);border:1px solid var(--line);color:var(--text);padding:14px;border-radius:11px;margin:7px 0;text-align:left}.banner{padding:17px;border-radius:15px;margin:12px 14px;background:linear-gradient(110deg,#204e55,#24416b);border:1px solid #315a69}.banner:nth-of-type(2){background:linear-gradient(110deg,#47385e,#253d60)}.banner:nth-of-type(3){background:linear-gradient(110deg,#4c3b27,#4a3151)}.banner p{color:#d1dbea;margin:5px 0 10px;font-size:13px}.field{width:100%;background:#0d1726;color:var(--text);border:1px solid var(--line);padding:12px;border-radius:10px;margin:6px 0 12px}.notice{font-size:12px;color:var(--muted);padding:12px 16px}.wallet-head{background:linear-gradient(135deg,#713ee8,#a05cf4);padding:13px 17px 48px;display:grid;grid-template-columns:42px 1fr 42px;align-items:center;border-radius:0 0 22px 22px}.wallet-head h1{font-size:20px;text-align:center;margin:0;color:#fff}.wallet-back{width:38px;height:38px;border:1px solid #ffffff55;background:#ffffff22;color:#fff;border-radius:50%;font-size:24px;line-height:1}.wallet-balance{position:relative;margin:-30px 14px 20px;background:linear-gradient(145deg,#202b42,#172236);border:1px solid #394765;border-radius:19px;padding:20px 17px;box-shadow:0 12px 28px #0005}.wallet-total{font-size:30px;font-weight:900;margin:5px 0 2px}.wallet-label{font-size:11px;letter-spacing:1.3px;color:#aebbd0;font-weight:800}.wallet-divider{height:1px;background:#3a4760;margin:17px 0}.wallet-breakdown{display:grid;grid-template-columns:repeat(3,1fr)}.wallet-part{text-align:center;padding:3px 5px}.wallet-part+.wallet-part{border-left:1px solid #46516a}.wallet-part strong{display:block;font-size:18px}.wallet-part span{font-size:12px;color:#aebbd0}.wallet-actions{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}.wallet-action{min-height:94px;border:1px solid var(--line);background:var(--panel);color:var(--text);border-radius:14px;padding:12px 5px;font-size:12px;font-weight:800;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px}.wallet-action .action-icon{font-size:23px}.wallet-action.add{background:linear-gradient(145deg,#7040e8,#8e52ef);border-color:#9569f4}.wallet-action:disabled{opacity:.55;cursor:not-allowed}.wallet-section{padding:0 14px}.wallet-section h2{margin:0 0 12px}.hidden{display:none!important}
 .tx-top{background:#101a2b;padding:14px 17px;display:grid;grid-template-columns:42px 1fr 42px;align-items:center}
@@ -36,8 +37,51 @@
 .position-grid.solo-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}.solo-grid .team-card{padding:9px 5px;text-align:center}.solo-grid .team-name{font-size:12px;margin-bottom:7px}.solo-grid .team-slots{justify-content:center}.joining-head{background:linear-gradient(135deg,#087b4d,#16a36c);padding:13px 17px;display:grid;grid-template-columns:42px 1fr 42px;align-items:center;border-radius:0 0 20px 20px}.joining-head h1{font-size:20px;text-align:center;margin:0;color:#fff}.joining-balance{margin:14px;background:#fff;color:#172238;border-radius:16px;padding:15px}.joining-coins{font-size:24px;font-weight:900;text-align:center}.joining-breakdown{display:grid;grid-template-columns:repeat(3,1fr);margin-top:12px;text-align:center}.joining-breakdown>div+div{border-left:1px solid #e2e6ee}.joining-breakdown b,.joining-breakdown small{display:block}.joining-breakdown small{color:#6b7587;font-size:11px}.joining-details,.joining-summary{margin:12px 14px;padding:15px;border-radius:16px;background:#172337;border:1px solid #2b3a52}.joining-details h3{margin-bottom:13px}.joining-columns,.joining-player{display:grid;grid-template-columns:.8fr .7fr 1.5fr;gap:8px;align-items:center}.joining-columns{font-size:11px;color:#aebbd0;padding-bottom:9px;border-bottom:1px solid #34435a}.joining-player{padding:10px 0;border-bottom:1px solid #2b3a52;font-size:13px}.ign-edit{border:1px solid #7852d7;background:#2a2143;color:#fff;border-radius:8px;padding:7px;font-size:12px;overflow-wrap:anywhere}.joining-summary{display:grid;gap:8px}.joining-summary .admin-note{margin:4px 0}
 
 .match-list-item{background:#172337;border:1px solid #2b3a52;border-radius:14px;padding:14px;margin:12px 14px;cursor:pointer}.match-list-item small{display:block;color:#aebbd0;margin-top:5px}.match-detail-card{background:#172337;border:1px solid #2b3a52;border-radius:15px;padding:15px;margin:12px 14px}.countdown{font-size:28px;font-weight:900;text-align:center;color:#55d6a2;padding:12px}.room-message{background:#202c42;border:1px solid #3a4b68;border-radius:12px;padding:12px;margin-top:12px}.copy-row{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 0;border-bottom:1px solid #394861}.copy-btn{background:#55d6a2;color:#082117;border:0;border-radius:8px;padding:7px 10px;font-weight:800}.match-detail-back{margin:12px 14px}
-</style></head>
-<body><main class="app">
+.login-screen{
+  min-height:100vh;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding:22px;
+  background:#101827;
+  color:#fff;
+}
+.login-card{
+  width:100%;
+  max-width:380px;
+  background:#172337;
+  border:1px solid #30415d;
+  border-radius:18px;
+  padding:22px;
+}
+.login-card h1{text-align:center;margin:0 0 8px}
+.login-card p{text-align:center;color:#aebbd0;font-size:13px}
+.login-card label{display:block;margin-top:14px;font-size:13px}
+.login-card input{
+  width:100%;box-sizing:border-box;padding:13px;
+  margin-top:6px;border-radius:9px;
+  border:1px solid #40516d;background:#101827;color:#fff;
+}
+.login-card button{
+  width:100%;padding:13px;margin-top:14px;
+  border:0;border-radius:9px;background:#8050e8;
+  color:#fff;font-weight:900;
+ }
+</style><script>
+const firebaseConfig = {
+  apiKey: "AIzaSyCeOFBbp-ie-vKju-xHUZRWAjg8ExbTFDg",
+  authDomain: "esports-practice-turnaments.firebaseapp.com",
+  projectId: "esports-practice-turnaments",
+  storageBucket: "esports-practice-turnaments.firebasestorage.app",
+  messagingSenderId: "860214459697",
+  appId: "1:860214459697:web:b21b8cd4d1a2131fe70410",
+  measurementId: "G-84KK46EVP3"
+};
+
+firebase.initializeApp(firebaseConfig);
+const auth = firebase.auth();
+</script></head>
+<body><main class="app" style="display:none">
 <div class="top"><div class="brand">⚡ <span>CLASH</span> LEAGUE</div><div class="top-actions"><button class="pill coin-pill" type="button" aria-label="Open My Wallet" onclick="openPage('wallet')">🪙 0</button></div></div>
 <div id="play" class="screen active"><div class="welcome"><div class="muted">Welcome Back,</div><h1>Player!</h1></div>
 <div class="card support"><div><b>✈ Telegram Support</b><div class="muted" style="font-size:12px">9 AM TO 11 PM</div></div><button onclick="alert('Support link can be added later.')">Contact</button></div>
@@ -225,10 +269,108 @@ function publishPracticeTournament(){
  document.getElementById('tournament-list').prepend(card);status.textContent='Published in this preview. It is visible on this device only; it is not online yet.';
 }
  </script><script>
+function signupUser(){
+  const name = document.getElementById('signup-name').value.trim();
+  const phone = document.getElementById('signup-phone').value.trim();
+  const email = document.getElementById('auth-email').value.trim();
+  const password = document.getElementById('auth-password').value;
+  const msg = document.getElementById('auth-message');
+
+  if(!name || !/^[6-9]\d{9}$/.test(phone) || !email || password.length < 6){
+    msg.textContent = 'Name, valid 10-digit phone, email aur minimum 6-character password bharo.';
+    return;
+  }
+
+  msg.textContent = 'Account ban raha hai...';
+
+  auth.createUserWithEmailAndPassword(email,password)
+    .then(cred => cred.user.updateProfile({displayName:name}))
+    .then(() => {
+      msg.textContent = 'Account ban gaya!';
+    })
+    .catch(error => {
+      msg.textContent = error.message;
+    });
+}
+
+function loginUser(){
+  const email = document.getElementById('auth-email').value.trim();
+  const password = document.getElementById('auth-password').value;
+  const msg = document.getElementById('auth-message');
+
+  auth.signInWithEmailAndPassword(email,password)
+    .catch(error => msg.textContent = error.message);
+}
+
+function resetUserPassword(){
+  const email = document.getElementById('auth-email').value.trim();
+  const msg = document.getElementById('auth-message');
+
+  if(!email){
+    msg.textContent = 'Pehle email address bharo.';
+    return;
+  }
+
+  auth.sendPasswordResetEmail(email)
+    .then(() => msg.textContent = 'Password reset link email par bhej diya gaya.')
+    .catch(error => msg.textContent = error.message);
+}
+ function showSignup(){
+  document.getElementById('signup-fields').style.display = 'block';
+  document.getElementById('auth-message').textContent = 'Create your account';
+}
+
+function showLogin(){
+  document.getElementById('signup-fields').style.display = 'none';
+  document.getElementById('auth-message').textContent = 'Login with email and password';
+   }
+ </script><script>
+auth.onAuthStateChanged(user => {
+  const login = document.getElementById('login-screen');
+  const app = document.querySelector('main.app');
+
+  if (user) {
+    login.style.display = 'none';
+    app.style.display = 'block';
+  } else {
+    login.style.display = 'flex';
+    app.style.display = 'none';
+  }
+});
+ </script><script>
 if ('serviceWorker' in navigator) {
   window.addEventListener('load', () => {
     navigator.serviceWorker.register('./service-worker.js')
       .catch(error => console.error('Service Worker Error:', error));
   });
 }
-</script></body></html>
+</script><div id="login-screen" class="login-screen">
+  <div class="login-card">
+    <h1>eSports Practice Tournaments</h1>
+    <p>Create your account or login</p>
+
+    <div style="display:flex;gap:10px">
+  <button type="button" onclick="showSignup()">SIGN UP</button>
+  <button type="button" onclick="showLogin()">LOGIN</button>
+    </div>
+   <div id="signup-fields" style="display:none">
+      <label>Your Name</label>
+      <input id="signup-name" type="text" placeholder="Enter your name">
+
+      <label>Phone Number</label>
+      <input id="signup-phone" type="tel" placeholder="Enter 10-digit phone number" maxlength="10">
+    </div>
+
+    <label>Email Address</label>
+    <input id="auth-email" type="email" placeholder="Enter email">
+
+    <label>Password</label>
+    <input id="auth-password" type="password" placeholder="Enter password">
+
+    <button type="button" onclick="signupUser()">CREATE ACCOUNT</button>
+    <button type="button" onclick="loginUser()">LOGIN</button>
+    <button type="button" onclick="resetUserPassword()">FORGOT PASSWORD?</button>
+
+    <p id="auth-message"></p>
+  </div>
+</div></body></html>
