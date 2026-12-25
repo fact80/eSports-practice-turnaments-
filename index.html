@@ -348,14 +348,33 @@ function signupUser(){
   .then(() => alert('Profile successfully saved!'))
   .catch(error => alert(error.message));
    }
-
 function loginUser(){
   const email = document.getElementById('auth-email').value.trim();
   const password = document.getElementById('auth-password').value;
   const msg = document.getElementById('auth-message');
 
   auth.signInWithEmailAndPassword(email,password)
-    .catch(error => msg.textContent = error.message);
+    .then(cred => {
+      const user = cred.user;
+      const userRef = db.collection('Users').doc(user.uid);
+
+      return userRef.get().then(doc => {
+        if (!doc.exists) {
+          return userRef.set({
+            name: user.displayName || 'Player',
+            phone: '',
+            email: user.email || email,
+            createdAt: firebase.firestore.FieldValue.serverTimestamp()
+          });
+        }
+      });
+    })
+    .then(() => {
+      msg.textContent = 'Login successful!';
+    })
+    .catch(error => {
+      msg.textContent = error.message;
+    });
 }
 
 function resetUserPassword(){
