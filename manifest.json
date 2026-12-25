@@ -1,7 +1,7 @@
 {
   "id": "./",
   "name": "eSports Practice Tournaments",
-  "short_name": "eSports Practice",
+  "short_name": "eSports",
   "description": "Free eSports practice tournaments and match schedules.",
   "start_url": "./",
   "scope": "./",
