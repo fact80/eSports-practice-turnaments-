@@ -310,24 +310,61 @@ function publishPracticeTournament(){
  document.getElementById('tournament-list').prepend(card);status.textContent='Published in this preview. It is visible on this device only; it is not online yet.';
 }
  </script><script>
-function signupUser(){
+function signupUser() {
   const name = document.getElementById('signup-name').value.trim();
   const phone = document.getElementById('signup-phone').value.trim();
   const email = document.getElementById('auth-email').value.trim();
   const password = document.getElementById('auth-password').value;
   const msg = document.getElementById('auth-message');
 
-  if(!name || !/^[6-9]\d{9}$/.test(phone) || !email || password.length < 6){
-    msg.textContent = 'Name, valid 10-digit phone, email aur minimum 6-character password bharo.';
+  const nameError = document.getElementById('name-error');
+  const phoneError = document.getElementById('phone-error');
+  const emailError = document.getElementById('email-error');
+  const passwordError = document.getElementById('password-error');
+
+  // Purane errors clear karo
+  nameError.textContent = '';
+  phoneError.textContent = '';
+  emailError.textContent = '';
+  passwordError.textContent = '';
+  msg.textContent = '';
+
+  // Name validation
+  if (!name) {
+    nameError.textContent = 'Please enter your name.';
     return;
   }
 
-  msg.textContent = 'Account ban raha hai...';
+  // Phone validation
+  if (!/^[6-9]\d{9}$/.test(phone)) {
+    phoneError.textContent = 'Please enter a valid 10-digit phone number.';
+    return;
+  }
 
-  auth.createUserWithEmailAndPassword(email,password)
+  // Email validation
+  if (!email) {
+    emailError.textContent = 'Please enter your email address.';
+    return;
+  }
+
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+    emailError.textContent = 'Please enter a valid email address.';
+    return;
+  }
+
+  // Password validation
+  if (password.length < 6) {
+    passwordError.textContent = 'Password must be at least 6 characters.';
+    return;
+  }
+
+  msg.style.color = '#55d6a2';
+  msg.textContent = 'Creating account...';
+
+  auth.createUserWithEmailAndPassword(email, password)
     .then(cred => {
       return Promise.all([
-        cred.user.updateProfile({displayName:name}),
+        cred.user.updateProfile({ displayName: name }),
         db.collection('Users').doc(cred.user.uid).set({
           name: name,
           phone: phone,
@@ -337,12 +374,23 @@ function signupUser(){
       ]);
     })
     .then(() => {
-      msg.textContent = 'Account ban gaya aur details save ho gayi!';
+      msg.style.color = '#55d6a2';
+      msg.textContent = 'Account created successfully!';
     })
     .catch(error => {
-      msg.textContent = error.message;
+      msg.style.color = '#ff4d4d';
+
+      if (error.code === 'auth/email-already-in-use') {
+        emailError.textContent = 'This email is already registered.';
+      } else if (error.code === 'auth/invalid-email') {
+        emailError.textContent = 'Please enter a valid email address.';
+      } else if (error.code === 'auth/weak-password') {
+        passwordError.textContent = 'Please choose a stronger password.';
+      } else {
+        msg.textContent = error.message;
+      }
     });
-     }
+   }
    function saveMyProfile(){
   const user = auth.currentUser;
 
@@ -476,28 +524,34 @@ if ('serviceWorker' in navigator) {
       .catch(error => console.error('Service Worker Error:', error));
   });
 }
-</script><div id="login-screen" class="login-screen">
+</script>
+<div id="login-screen" class="login-screen">
   <div class="login-card">
     <h1>eSports Practice Tournaments</h1>
     <p>Create your account or login</p>
 
     <div style="display:flex;gap:10px">
-  <button type="button" onclick="showSignup()">SIGN UP</button>
-  <button type="button" onclick="showLogin()">LOGIN</button>
+      <button type="button" onclick="showSignup()">SIGN UP</button>
+      <button type="button" onclick="showLogin()">LOGIN</button>
     </div>
-   <div id="signup-fields" style="display:none">
+
+    <div id="signup-fields" style="display:none">
       <label>Your Name</label>
       <input id="signup-name" type="text" placeholder="Enter your name">
+      <p id="name-error" class="field-error"></p>
 
       <label>Phone Number</label>
       <input id="signup-phone" type="tel" placeholder="Enter 10-digit phone number" maxlength="10">
+      <p id="phone-error" class="field-error"></p>
     </div>
 
     <label>Email Address</label>
     <input id="auth-email" type="email" placeholder="Enter email">
+    <p id="email-error" class="field-error"></p>
 
     <label>Password</label>
     <input id="auth-password" type="password" placeholder="Enter password">
+    <p id="password-error" class="field-error"></p>
 
     <button type="button" onclick="signupUser()">CREATE ACCOUNT</button>
     <button type="button" onclick="loginUser()">LOGIN</button>
