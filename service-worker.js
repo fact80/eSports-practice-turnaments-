@@ -1,5 +1,5 @@
 
-const CACHE_NAME = 'esports-practice-v2';
+const CACHE_NAME = 'esports-practice-v3';
 
 const APP_FILES = [
   './',
