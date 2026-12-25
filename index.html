@@ -304,6 +304,30 @@ function signupUser(){
       msg.textContent = error.message;
     });
      }
+   function saveMyProfile(){
+  const user = auth.currentUser;
+
+  if(!user){
+    alert('Pehle login karo.');
+    return;
+  }
+
+  const phone = prompt('Apna 10-digit mobile number enter karo:');
+
+  if(!phone || !/^[6-9]\d{9}$/.test(phone)){
+    alert('Valid 10-digit mobile number enter karo.');
+    return;
+  }
+
+  db.collection('Users').doc(user.uid).set({
+    name: user.displayName || 'Player',
+    phone: phone,
+    email: user.email,
+    createdAt: firebase.firestore.FieldValue.serverTimestamp()
+  })
+  .then(() => alert('Profile successfully saved!'))
+  .catch(error => alert(error.message));
+   }
 
 function loginUser(){
   const email = document.getElementById('auth-email').value.trim();
