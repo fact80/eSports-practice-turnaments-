@@ -286,14 +286,24 @@ function signupUser(){
   msg.textContent = 'Account ban raha hai...';
 
   auth.createUserWithEmailAndPassword(email,password)
-    .then(cred => cred.user.updateProfile({displayName:name}))
+    .then(cred => {
+      return Promise.all([
+        cred.user.updateProfile({displayName:name}),
+        db.collection('Users').doc(cred.user.uid).set({
+          name: name,
+          phone: phone,
+          email: email,
+          createdAt: firebase.firestore.FieldValue.serverTimestamp()
+        })
+      ]);
+    })
     .then(() => {
-      msg.textContent = 'Account ban gaya!';
+      msg.textContent = 'Account ban gaya aur details save ho gayi!';
     })
     .catch(error => {
       msg.textContent = error.message;
     });
-}
+     }
 
 function loginUser(){
   const email = document.getElementById('auth-email').value.trim();
